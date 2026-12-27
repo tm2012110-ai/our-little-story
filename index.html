@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حكاية صغيرة 🤍</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="passwordScreen" class="welcome">
+    <div class="moon">☾</div>
+
+    <h1>لحظة صغيرة 🤍</h1>
+    <p class="description">اكتب كلمة السر عشان تفتح الحكاية</p>
+
+    <input
+        type="password"
+        id="passwordInput"
+        placeholder="كلمة السر"
+    >
+
+    <button onclick="checkPassword()">دخول</button>
+
+    <p id="passwordError" hidden>كلمة السر مش صح، جرّب تاني 🤍</p>
+</div>
+
+    <div class="stars"></div>
+
+    <main class="welcome" id="welcome">
+        <div class="moon">☾</div>
+
+        <p class="small-text">في حاجة صغيرة مستنياك...</p>
+
+        <h1>حكاية صغيرة 🤍</h1>
+
+        <p class="description">
+            مش كل الصدف بتكون عادية...
+            وفي صدف بتسيب أثر حلو.
+        </p>
+
+        <button onclick="startStory()">
+            ابدأ الحكاية
+        </button>
+
+        <p class="bottom-text">صُنعت بكل حب ♡</p>
+    </main>
+
+    <section class="story-screen" id="storyScreen" hidden>
+
+    <h2>تعالى نكمّل الحكاية 🤍</h2>
+
+    <p class="star-intro">
+        فيه حاجات كتير كان نفسي أقولهالك،
+        فخبّيتلك شوية منها وسط النجوم.
+        دوس على كل نجمة واكتشف اللي مستخبي جواها.
+    </p>
+
+    <div class="heart-stars">
+
+        <button class="star" data-message="مش عارفة إزاي الصدفة دي حصلت، ولا إزاي اتعرفنا وسط كل الناس دي، بس عارفة إني مبسوطة إنها حصلت، وإنها عرّفتني عليك.">✦</button>
+        <button class="star" data-message="يمكن بقالنا وقت قليل بنتكلم، بس في حاجات حلوة بتحصل من غير ما تحتاج وقت طويل عشان تحس بيها.">✦</button>
+        <button class="star" data-message="بحب إنك بتسأل عليا وبتطمن عليا، حتى لو السؤال بسيط، بس صدقني الحاجات دي بتفرق معايا أكتر ما تتخيل.">✦</button>
+        <button class="star" data-message="ساعات ببقى عايزة أقولك كلام حلو كتير، وبعدين أرجع أغير رأيي وأكسف 😂 مش عارفة ليه بس أهو دي طبيعتي.">✦</button>
+
+        <button class="star" data-message="عارف؟ أنا بحب تفاصيل كلامنا، حتى الحاجات العادية اللي ممكن ننساها بعدين، بحب إننا شاركناها مع بعض.">✦</button>
+        <button class="star" data-message="أنت عندك طريقة حلوة في إنك تخليني أضحك، حتى وأنا مش في أحسن مود، ودي حاجة أنا مقدراها جدًا.">✦</button>
+        <button class="star" data-message="مش لازم كل مرة أقولك إني مبسوطة بكلامنا، بس حبيت المرة دي أقولها بدل ما أفضل ساكتة.">✦</button>
+        <button class="star" data-message="يمكن متعرفش، بس ساعات رسالة منك في وقت عادي جدًا بتخلّي يومي ألطف بكتير.">✦</button>
+        <button class="star" data-message="أنا واخدة بالي من حنيتك واهتمامك، ومن الحاجات الصغيرة اللي بتعملها، حتى لو أنت شايفها عادية.">✦</button>
+        <button class="star" data-message="بحب إننا نقدر نهزر ونتكلم براحتنا، وإن الكلام معاك مش محتاج أفكر كتير قبل ما أقوله.">✦</button>
+        <button class="star" data-message="مش هكدب عليك، بقيت أفرح لما أشوف اسمك، وأحب أعرف يومك كان عامل إزاي وإيه اللي حصل معاك.">✦</button>
+        <button class="star" data-message="نفسي تعرف إنك تستاهل كل الكلام الحلو والاهتمام، وإنك متقللش أبدًا من قيمة نفسك.">✦</button>
+        <button class="star" data-message="أنا مش بعرف أعبّر طول الوقت، وساعات بهزر بدل ما أقول اللي حاساه، بس ده مش معناه إن وجودك مش فارق.">✦</button>
+        <button class="star" data-message="لسه في كلام كتير ومواضيع أكتر، ولسه في حاجات كتير ممكن نعرفها عن بعض، وده في حد ذاته شيء لطيف.">✦</button>
+        <button class="star" data-message="أتمنى تفضل دايمًا بنفس الحنية دي، وتفضل تضحك وتبقى مبسوط، حتى في الأيام اللي بتكون تقيلة عليك.">✦</button>
+        <button class="star" data-message="يمكن معرفتنا بدأت من لعبة، بس أنا مبسوطة إن الموضوع مخلصش عند اللعبة، وإننا عرفنا بعض أكتر.">✦</button>
+        <button class="star" data-message="على فكرة أنا مش بعمل كل ده عشان مناسبة معينة، أنا بس حبيت أعملك حاجة تفرحك وتفكرك إن فيه حد مقدّر وجودك.">✦</button>
+        <button class="star" data-message="خليك عارف إنك بقيت شخص ليه مكانة حلوة عندي، ومش محتاجة أقول كلام كبير عشان أوضحلك ده.">✦</button>
+        <button class="star" data-message="بحبك اوي بجد ربنا يخليك ليا و متعديش ع نفسك تاني خالصصصصصص ">✦</button>
+       <button class="star" data-message="وجودك بيضيف للحكاية حاجة حلوة، ودي نجمة زيادة مخصوص عشانك.">✦</button>
+       <button class="star" data-message="ودي آخر نجمة في قلب الحكاية، ولسه فيه كلام كتير حلو.">✦</button> 
+       <button class="star" data-message="ولو وصلت لآخر نجمة، فحابة أقولك إن دي كانت حاجة صغيرة عملتها مخصوص عشانك، وأتمنى تكون رسمتلك ابتسامة ولو بسيطة. 🤍">✦</button>
+
+    </div>
+
+    <p id="progress">لسه ما نورتش أي نجمة ✨</p>
+
+    <div class="message-box" id="messageBox" hidden>
+        <p id="messageText"></p>
+        <button onclick="closeMessage()">كمّل ♡</button>
+    </div>
+
+    <div id="finalMessage" hidden>
+        <h2>بص للقلب ده 🤍</h2>
+        <p>أهو اكتمل، وعندي ليك آخر حاجة صغيرة...</p>
+    </div>
+
+</section>
+<script src="script.js"></script>
+</body>
+</html>
